@@ -46,7 +46,6 @@ class AddDmaSimpleGridColumnClasses extends AbstractExtension
         $strDma = $context['data']['dma_simplegrid_columnsettings'] ?? null;
 
         $strUtil = $this->framework->getAdapter(StringUtil::class);
-
         $arrDma = $strUtil->deserialize($strDma);
 
         if (empty($strDma) || !isset($arrDma[0]) || !isset($arrDma[0]['xs'])) {

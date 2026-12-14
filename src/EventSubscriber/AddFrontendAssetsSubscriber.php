@@ -90,6 +90,7 @@ final readonly class AddFrontendAssetsSubscriber implements EventSubscriberInter
         if (!empty($src)) {
             $src = '/'.ltrim($src, '/');
         }
+
         $attrSrc = !empty($src) ? \sprintf(' src="%s"', $src) : '';
 
         return \sprintf('<script%s%s%s>%s</script>', $attrDefer, $attrNonce, $attrSrc, $script);
