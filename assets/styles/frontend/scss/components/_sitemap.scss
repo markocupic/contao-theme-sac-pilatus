@@ -5,7 +5,7 @@
       padding: 0;
 
       > a, > span {
-        font-size: 1.25rem !important;
+        font-size: var(--sacp-font-size-h4) !important;
         font-weight: bold;
         display: block;
       }
@@ -16,7 +16,7 @@
     margin-left: 1rem;
 
     > li > a, > li > span {
-      font-size: 1.125rem !important;
+      font-size: var(--sacp-font-size-h5) !important;
     }
   }
 

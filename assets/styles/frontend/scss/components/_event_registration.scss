@@ -12,13 +12,8 @@
     .checkout-step {
       color: var(--bs-gray-500);
       padding-bottom: 4px;
-      font-size: .875rem;
-      line-height: 1.75rem;
-
-      @include media-breakpoint-up(sm) {
-        font-size: 1rem;
-        line-height: 2rem;
-      }
+      font-size: var(--sacp-font-size-sm);
+      line-height: 2;
 
       &.step--processed {
         color: var(--bs-body-color);

@@ -19,7 +19,8 @@
       border-bottom: 1px solid var(--sacp-modal-header-border-color);
 
       h1, h2, h3, h4, h5, h6, .modal-title {
-        @include font-size(1.625rem);
+        font-size: var(--sacp-font-size-h3);
+        line-height: var(--sacp-line-height-h3);
         font-weight: bold;
         color: var(--sacp-accent-text);
         margin-top: rfs-fluid-value(1.25rem);
@@ -50,7 +51,7 @@
     }
 
     .error {
-      @include font-size(20px);
+      font-size: var(--sacp-font-size-h4);
       color: var(--sacp-accent-text);
     }
   }

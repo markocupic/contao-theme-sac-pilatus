@@ -62,4 +62,15 @@ Folgt ein Titel direkt auf einen Titel, beträgt der Abstand 8 px.
 
 ## Noch nicht umgestellt
 
-Komponenten mit eigenen festen Grössen (Navigation, Seitenleiste, Footer, Formulare, Karten, Dashboard) verwenden die Variablen noch nicht durchgehend. Umgestellt sind die Basis, das Hero-Element sowie die Titel der Tour- und Kursdetailseite.
+Einzelne Komponenten haben weiterhin eigene feste Grössen, die nicht aus den Variablen stammen: die Desktop-Navigation, die Kopfzeile, die Service-Links mit den grossen Zahlen, das Hero-Element (Knopf) sowie Icons in Hinweisboxen. Sie fallen nicht aus dem Rahmen, sind aber noch nicht auf die Skala abgebildet.
+
+## Mobile Navigation
+
+| Ebene | Mobile | Tablet |
+| --- | --- | --- |
+| 1 | 18 px, halbfett | 20 px |
+| 2 | 16 px | 17 px |
+| 3 | 15 px | 16 px |
+| 4 | 14 px | 15 px |
+
+Die Zeilen sind mindestens 44 px hoch, damit sie mit dem Finger gut zu treffen sind.

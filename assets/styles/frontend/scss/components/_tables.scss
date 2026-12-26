@@ -17,6 +17,11 @@
     font-weight: bold;
   }
 
+  // Auf schmalen Bildschirmen kleinere Schrift, damit mehr Spalten Platz haben
+  @include media-breakpoint-down(md) {
+    font-size: var(--sacp-font-size-sm);
+  }
+
   th, td {
     background-color: var(--sacp-surface);
   }
