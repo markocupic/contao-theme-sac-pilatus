@@ -102,7 +102,7 @@
 
       svg {
         color: var(--sacp-sidebar-close-btn-color);
-        font-size: 2.5rem;
+        font-size: 2rem;
       }
     }
   }
@@ -282,7 +282,7 @@ body.sidebar-open {
         font-family: var(--sacp-font-family-icon);
         font-weight: 100;
         content: "\f105"; // fa-angle-right
-        font-size: clamp-calc(2rem, 3rem);
+        font-size: clamp-calc(1.375rem, 1.625rem);
         font-style: normal;
       }
 
@@ -302,16 +302,12 @@ body.sidebar-open {
   ul.level_1 > li {
     line-height: 1.5;
     background-color: transparent;
-    padding: clamp-calc(.8rem, 1.4rem);
+    padding: clamp-calc(.75rem, 1rem);
     padding-right: 0;
 
-    > .toggle-submenu:before {
-      @include font-size(1.25rem);
-    }
-
     > a, > strong {
-      font-size: clamp-calc(1.25rem, 1.5rem);
-      font-weight: bolder;
+      font-size: var(--sacp-font-size-h4); // 18 → 20px
+      font-weight: 600;
       max-width: calc(100% - 4.5rem);
     }
 
@@ -324,9 +320,9 @@ body.sidebar-open {
     }
   }
 
-  // Ebenen 2–4
+  // Ebenen 2–4: Innenabstand, Grösse des Pfeils, Schriftgrösse
   ul.level_2 {
-    @include sidebar-navigation-level(.7rem, clamp-calc(1.125rem, 1.75rem), clamp-calc(1.125rem, 1.4rem)) {
+    @include sidebar-navigation-level(.625rem, 1.25rem, var(--sacp-font-size-base)) {
       > .toggle-submenu {
         right: 0;
         top: 5px;
@@ -335,7 +331,7 @@ body.sidebar-open {
   }
 
   ul.level_3 {
-    @include sidebar-navigation-level(.6rem, clamp-calc(1rem, 1.5rem), clamp-calc(1rem, 1.3rem)) {
+    @include sidebar-navigation-level(.5rem, 1.125rem, clamp-calc(.9375rem, 1rem)) {
       > .toggle-submenu {
         right: 0;
       }
@@ -343,7 +339,7 @@ body.sidebar-open {
   }
 
   ul.level_4 {
-    @include sidebar-navigation-level(.5rem, clamp-calc(.875rem, 1.35rem), clamp-calc(.875rem, 1.2rem)) {
+    @include sidebar-navigation-level(.5rem, 1rem, var(--sacp-font-size-sm)) {
       > .toggle-submenu {
         right: 0;
       }
