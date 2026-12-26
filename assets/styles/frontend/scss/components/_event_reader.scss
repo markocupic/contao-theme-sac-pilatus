@@ -18,8 +18,6 @@
 .event-detailview {
   // Titel: auf Mobile deutlich kleiner
   > h1.content-headline {
-    font-size: clamp-calc(1.5rem, 2.5rem);
-    line-height: 1.2;
     hyphens: auto;
   }
 
@@ -106,7 +104,7 @@
     h5 {
       margin-top: 0;
       margin-bottom: clamp-calc(.25rem, .75rem);
-      font-size: clamp-calc(1.05rem, 1.25rem);
+      font-size: var(--sacp-font-size-h5);
       font-weight: bold;
       hyphens: auto; // statt hartem Umbruch mitten im Wort
       overflow-wrap: break-word;

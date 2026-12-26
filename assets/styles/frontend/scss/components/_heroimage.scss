@@ -1,7 +1,5 @@
 // Inhaltselement "Hero Image"
 
-$heroimage-font-size-scale-factor: 1.35;
-
 #main .ce_heroimage_element .heroimage-wrapper {
   display: flex;
   min-height: clamp-calc(250px, 430px);
@@ -10,8 +8,8 @@ $heroimage-font-size-scale-factor: 1.35;
     padding: clamp-calc(1rem, 5.5rem);
 
     .lead p {
-      font-size: clamp-calc(1.125rem, 1.125rem * $heroimage-font-size-scale-factor);
-      line-height: 1.6;
+      font-size: clamp-calc(1.0625rem, 1.375rem);
+      line-height: var(--sacp-line-height-base);
     }
   }
 
@@ -23,8 +21,8 @@ $heroimage-font-size-scale-factor: 1.35;
       color: var(--sacp-on-color) !important;
       font-weight: 200 !important;
       margin: 0;
-      line-height: 1.6;
-      font-size: clamp-calc(1.75rem, 4rem);
+      line-height: var(--sacp-line-height-display);
+      font-size: var(--sacp-font-size-display);
     }
   }
 

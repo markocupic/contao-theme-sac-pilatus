@@ -1,38 +1,89 @@
 @use "sass:list";
 
+// =============================================================================
+// Typografie
+// -----------------------------------------------------------------------------
+// Alle Grössen, Zeilenhöhen und Abstände kommen aus den Variablen in
+// _custom-properties.scss (--sacp-font-size-*, --sacp-line-height-*,
+// --sacp-h*-margin-*, --sacp-flow). Hier keine festen Werte eintragen.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Grundschrift
+// -----------------------------------------------------------------------------
+// Die Grundgrösse gilt für die ganze Seite und wird vererbt. (Früher wurde sie
+// auf jedem `div` neu gesetzt, was kleinere Schrift in Unterelementen aufhob.)
+body {
+  font-size: var(--sacp-font-size-base);
+  line-height: var(--sacp-line-height-base);
+}
+
+small,
+.small {
+  font-size: var(--sacp-font-size-sm);
+}
+
+.lead {
+  font-size: var(--sacp-font-size-lead);
+  line-height: var(--sacp-line-height-base);
+  font-weight: 400;
+}
+
 // -----------------------------------------------------------------------------
 // Fliesstext
 // -----------------------------------------------------------------------------
 #main p {
-  line-height: 1.6; // bessere Lesbarkeit
-  margin-top: clamp-calc(.5rem, 1.25rem);
-  margin-bottom: clamp-calc(.5rem, 1.25rem);
+  line-height: var(--sacp-line-height-prose);
+  margin-top: 0;
+  margin-bottom: var(--sacp-flow);
+  text-wrap: pretty; // vermeidet einzelne Wörter in der letzten Zeile
 }
 
-// Achtung: `div` und `legend` gelten global, nicht nur innerhalb von #main
-#main p, div, legend {
-  font-size: var(--sacp-font-size-base);
+#main :is(ul, ol, dl, blockquote, figure, table) {
+  margin-bottom: var(--sacp-flow);
+}
+
+// Blocksatz reisst auf schmalen Bildschirmen Löcher in den Text
+@include media-breakpoint-down(md) {
+  #main [style*="justify"] {
+    text-align: start !important;
+  }
 }
 
 // -----------------------------------------------------------------------------
 // Überschriften
 // -----------------------------------------------------------------------------
-// h1–h6: (Abstand oben/unten in rem, font-weight)
-$headings-map: (
-  h1: (1.5, 600),
-  h2: (1.4, 600),
-  h3: (1.3, 600),
-  h4: (1.2, 600),
-  h5: (1.1, 600),
-  h6: (1.0, 600),
-);
+$headings: (h1: 700, h2: 600, h3: 600, h4: 600, h5: 600, h6: 600);
 
-@each $heading, $values in $headings-map {
-  #{$heading}:not(.popover-header) {
-    @extend .#{$heading};
-    font-weight: list.nth($values, 2);
-    @include margin-top(list.nth($values, 1) * 1rem); // fluider Abstand (RFS)
-    @include margin-bottom(list.nth($values, 1) * 1rem);
+@each $heading, $weight in $headings {
+  #{$heading}:not(.popover-header),
+  .#{$heading} {
+    font-size: var(--sacp-font-size-#{$heading});
+    line-height: var(--sacp-line-height-#{$heading});
+    font-weight: $weight;
+    margin-top: var(--sacp-#{$heading}-margin-top);
+    margin-bottom: var(--sacp-#{$heading}-margin-bottom);
+    text-wrap: balance; // gleich lange Zeilen bei mehrzeiligen Titeln
+  }
+}
+
+// Folgt ein Titel direkt auf einen Titel, rücken beide zusammen
+:is(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6):not(.popover-header) {
+  margin-top: var(--sacp-space-2);
+}
+
+// Grosse Titel etwas enger setzen
+h1:not(.popover-header),
+h2:not(.popover-header) {
+  letter-spacing: -.01em;
+}
+
+// Lange deutsche Wörter in Titeln trennen statt überlaufen lassen
+@include media-breakpoint-down(md) {
+  h1, h2, h3, h4 {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+    overflow-wrap: break-word;
   }
 }
 
@@ -59,7 +110,7 @@ ul {
 .unordered_list {
   ul {
     li {
-      line-height: 1.7;
+      line-height: var(--sacp-line-height-prose);
       display: table-row;
       margin-top: clamp-calc(1rem, 2.5rem);
 

@@ -51,7 +51,7 @@ body {
       width: 100%; // überschreibt .container
       margin-left: 0; // überschreibt .container
       margin-right: 0; // überschreibt .container
-      padding: clamp-calc(3rem, 3.5rem) clamp-calc(1rem, 4.5rem);
+      padding: var(--sacp-section-padding-y) var(--sacp-section-padding-x);
 
       @include media-breakpoint-up(lg) {
         margin-left: auto;
@@ -69,6 +69,21 @@ body {
     .mod_article > .article-inside > [class*="mod_"]:first-child > *:first-child,
     .mod_article > .article-inside > [class*="content-"]:first-child > *:first-child {
       margin-top: 0;
+    }
+
+    // Dasselbe gilt für das letzte Element und den Abstand nach unten.
+    .mod_article > .article-inside > *:last-child:not(script),
+    .mod_article > .article-inside > [class*="mod_"]:last-child > *:last-child,
+    .mod_article > .article-inside > [class*="content-"]:last-child > *:last-child,
+    .mod_article > .article-inside > [class*="content-"]:last-child > .rte > *:last-child {
+      margin-bottom: 0;
+    }
+
+    // Inhaltselemente, die aufeinander folgen, halten mindestens einen
+    // Absatzabstand. (Beginnt das zweite mit einem Titel, gilt dessen grösserer
+    // Abstand; die beiden Abstände addieren sich nicht.)
+    .mod_article > .article-inside.container > [class*="content-"] + [class*="content-"] {
+      margin-top: var(--sacp-flow);
     }
 
     .mod_article > .article-inside.container-fluid {

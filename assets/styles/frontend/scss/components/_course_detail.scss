@@ -67,8 +67,8 @@
 
     > h1.content-headline {
       margin: 0 0 clamp-calc(.75rem, 1rem);
-      font-size: clamp-calc(1.6rem, 2.5rem);
-      line-height: 1.2;
+      font-size: var(--sacp-font-size-h1);
+      line-height: var(--sacp-line-height-h1);
       hyphens: auto;
       overflow-wrap: break-word;
     }

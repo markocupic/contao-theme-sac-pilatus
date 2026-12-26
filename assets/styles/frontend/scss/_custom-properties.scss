@@ -57,9 +57,65 @@
   --sacp-font-family-serif: #{meta.inspect($font-family-serif)};
   --sacp-font-family-icon: "#{$icon-font-name}";
 
-  // Fluide Schriftgrössen (360px → 1440px Viewport-Breite)
-  --sacp-font-size-base: #{clamp-calc($font-size-base, $font-size-base * 1.125)};
-  --sacp-font-size-sm: #{clamp-calc($font-size-base * .875, $font-size-base * 1.125 * .875)};
+  // Schriftgrössen: fluid zwischen 360px und 1440px Viewport-Breite.
+  // Mobile gilt die kleine Terz (Faktor ~1.2), auf dem Desktop die grosse Terz
+  // (~1.25). So bleiben die Stufen auf kleinen Screens unterscheidbar, ohne dass
+  // die Titel den Text erdrücken.           Mobile → Desktop
+  --sacp-font-size-xs: #{clamp-calc(.75rem, .8125rem)}; //      12 → 13px
+  --sacp-font-size-sm: #{clamp-calc(.875rem, .9375rem)}; //     14 → 15px
+  --sacp-font-size-base: #{clamp-calc(1rem, 1.0625rem)}; //     16 → 17px
+  --sacp-font-size-lead: #{clamp-calc(1.125rem, 1.25rem)}; //   18 → 20px
+  --sacp-font-size-h6: var(--sacp-font-size-base); //           16 → 17px
+  --sacp-font-size-h5: #{clamp-calc(1rem, 1.125rem)}; //        16 → 18px
+  --sacp-font-size-h4: #{clamp-calc(1.125rem, 1.25rem)}; //     18 → 20px
+  --sacp-font-size-h3: #{clamp-calc(1.25rem, 1.5rem)}; //       20 → 24px
+  --sacp-font-size-h2: #{clamp-calc(1.5rem, 2rem)}; //          24 → 32px
+  --sacp-font-size-h1: #{clamp-calc(1.75rem, 2.5rem)}; //       28 → 40px
+  --sacp-font-size-display: #{clamp-calc(2rem, 3.5rem)}; //     32 → 56px (Hero)
+
+  // Zeilenhöhen: je grösser die Schrift, desto enger die Zeilen.
+  --sacp-line-height-base: 1.5; //    Bedienelemente, Listen, Tabellen
+  --sacp-line-height-prose: 1.65; //  Fliesstext
+  --sacp-line-height-display: 1.15;
+  --sacp-line-height-h1: 1.2;
+  --sacp-line-height-h2: 1.25;
+  --sacp-line-height-h3: 1.3;
+  --sacp-line-height-h4: 1.35;
+  --sacp-line-height-h5: 1.4;
+  --sacp-line-height-h6: 1.4;
+
+  // ---------------------------------------------------------------------------
+  // Abstände (8-Pixel-Raster)
+  // ---------------------------------------------------------------------------
+  --sacp-space-1: .25rem; //   4px
+  --sacp-space-2: .5rem; //    8px
+  --sacp-space-3: .75rem; //  12px
+  --sacp-space-4: 1rem; //    16px
+  --sacp-space-5: 1.5rem; //  24px
+  --sacp-space-6: 2rem; //    32px
+  --sacp-space-7: 3rem; //    48px
+  --sacp-space-8: 4rem; //    64px
+
+  // Abstand zwischen Absätzen, Listen und anderen Textblöcken
+  --sacp-flow: #{clamp-calc(.75rem, 1rem)}; //                  12 → 16px
+  // Innenabstand der Artikel (oben/unten bzw. links/rechts)
+  --sacp-section-padding-y: #{clamp-calc(2rem, 3.5rem)}; //     32 → 56px
+  --sacp-section-padding-x: #{clamp-calc(1rem, 4.5rem)}; //     16 → 72px
+
+  // Abstände der Überschriften: viel Raum davor, wenig danach. So gehört ein
+  // Titel sichtbar zum Text, der ihm folgt.
+  --sacp-h1-margin-top: #{clamp-calc(2rem, 3rem)};
+  --sacp-h1-margin-bottom: #{clamp-calc(1rem, 1.5rem)};
+  --sacp-h2-margin-top: #{clamp-calc(2rem, 3rem)};
+  --sacp-h2-margin-bottom: #{clamp-calc(.5rem, .75rem)};
+  --sacp-h3-margin-top: #{clamp-calc(1.5rem, 2rem)};
+  --sacp-h3-margin-bottom: var(--sacp-space-2);
+  --sacp-h4-margin-top: var(--sacp-space-5);
+  --sacp-h4-margin-bottom: var(--sacp-space-2);
+  --sacp-h5-margin-top: var(--sacp-space-5);
+  --sacp-h5-margin-bottom: var(--sacp-space-1);
+  --sacp-h6-margin-top: var(--sacp-space-4);
+  --sacp-h6-margin-bottom: var(--sacp-space-1);
 
   // ---------------------------------------------------------------------------
   // Layout
