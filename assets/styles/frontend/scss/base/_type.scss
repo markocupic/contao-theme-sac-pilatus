@@ -46,7 +46,10 @@ legend {
   text-wrap: pretty; // vermeidet einzelne Wörter in der letzten Zeile
 }
 
-#main :is(ul, ol, dl, blockquote, figure, table) {
+// Listen, Zitate und Tabellen im redaktionellen Text (Editor-Inhalt) halten
+// denselben Abstand wie Absätze. Bewusst nur dort: Listen und Bilder dienen
+// sonst oft als Raster (Galerien, Knopfleisten) und bringen eigene Abstände mit.
+#main .rte :is(ul, ol, dl, blockquote, table) {
   margin-bottom: var(--sacp-flow);
 }
 
