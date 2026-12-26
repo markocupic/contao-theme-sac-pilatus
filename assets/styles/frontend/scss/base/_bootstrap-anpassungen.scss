@@ -51,3 +51,15 @@ a.bg-light:hover {
   background: var(--sacp-primary);
   color: var(--sacp-on-color);
 }
+
+// Badges: Inhalt mittig, auch wenn ein Badge in einer Flex-Zeile auf die Höhe
+// eines grösseren Nachbarn gestreckt wird. Grossbuchstaben und Ziffern haben
+// keine Unterlängen und wirken bei gleichem Abstand oben und unten zu hoch;
+// deshalb ist der Abstand oben etwas grösser (Summe wie bei Bootstrap: .7em).
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: .42em;
+  padding-bottom: .28em;
+}
