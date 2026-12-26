@@ -18,9 +18,16 @@ body {
   line-height: var(--sacp-line-height-base);
 }
 
-small,
-.small {
-  font-size: var(--sacp-font-size-sm);
+// Bootstrap setzt `legend` auf Titelgrösse. Im Theme ist sie eine normale
+// Beschriftung und übernimmt die Grösse ihrer Umgebung.
+legend {
+  font-size: inherit;
+}
+
+// Cookie-Hinweis (cookieconsent): Der Knopf rechnet relativ zur festen Grösse
+// des Hinweises und würde sonst kleiner als die übrigen Knöpfe.
+.cc-window .cc-btn {
+  font-size: 1rem;
 }
 
 .lead {

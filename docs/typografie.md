@@ -25,7 +25,7 @@ Alle fluiden Werte skalieren linear zwischen 360 px und 1440 px Viewport-Breite 
 | h6 | `--sacp-font-size-h6` | 16 px | 17 px | 1.4 |
 | Lead | `--sacp-font-size-lead` | 18 px | 20 px | 1.5 |
 | Text | `--sacp-font-size-base` | 16 px | 17 px | 1.65 (Fliesstext), 1.5 (sonst) |
-| Klein | `--sacp-font-size-sm` | 14 px | 15 px | |
+| Klein | `--sacp-font-size-sm` | 14 px | 15 px | für Bereiche mit durchgehend kleiner Schrift |
 | Sehr klein | `--sacp-font-size-xs` | 12 px | 13 px | |
 
 ## Abstände
@@ -54,7 +54,7 @@ Folgt ein Titel direkt auf einen Titel, beträgt der Abstand 8 px.
 
 - Die Titel wurden bisher über Bootstrap/RFS skaliert. Auf dem Smartphone lagen h1 bis h5 zwischen 27 und 20 px, also kaum unterscheidbar und gross im Verhältnis zu 16 px Text.
 - Titel hatten oben und unten denselben Abstand und standen damit gleich weit vom vorherigen wie vom folgenden Text entfernt.
-- Die Grundgrösse wurde auf jedem `div` neu gesetzt. Das ist entfernt; sie steht jetzt auf `body`.
+- Die Grundgrösse wurde auf jedem `div` neu gesetzt. Das ist entfernt; sie steht jetzt auf `body` und wird vererbt. Ein Container kann eine andere Grösse setzen, und alles darin folgt ihm. `small` bleibt relativ (87.5 % der Umgebung).
 - Der Fliesstext wuchs von 16 auf 18 px, neu von 16 auf 17 px.
 - Absätze haben nur noch einen Abstand nach unten.
 - Blocksatz aus dem Editor wird unterhalb von 768 px linksbündig dargestellt.
