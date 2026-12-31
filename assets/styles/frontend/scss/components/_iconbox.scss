@@ -1,6 +1,8 @@
-// Kleine Box mit Häkchen-Icon links
+// Kleine Box mit Icon links
+// Der Platz für das Icon gehört zur Box selbst, damit das Icon überall
+// (Event-Detailseite, Tourenbericht, An- und Abmeldung) neben dem Text steht.
 .icon-box-small {
-  padding: 0;
+  padding: 0 0 0 clamp-calc(1.625rem, 2.125rem);
   position: relative;
 
   &:before {
@@ -9,6 +11,6 @@
     color: var(--sacp-accent-text);
     position: absolute;
     left: 0;
-    @include font-size(1.15rem);
+    font-size: clamp-calc(1rem, 1.25rem);
   }
 }

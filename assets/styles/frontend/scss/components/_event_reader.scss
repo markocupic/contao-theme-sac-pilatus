@@ -27,16 +27,6 @@
     row-gap: clamp-calc(1.25rem, 2rem);
   }
 
-  // Häkchen-Icon näher an den Text
-  .icon-box-small {
-    padding-left: clamp-calc(1.625rem, 2.125rem);
-
-    &:before {
-      font-size: clamp-calc(1rem, 1.25rem);
-      //top: .15em; // optisch auf die h5-Grundlinie
-    }
-  }
-
   .overflow-auto {
     white-space: nowrap;
     scrollbar-width: thin;
